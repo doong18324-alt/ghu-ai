@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>광주보건대학교 AI대학혁신본부</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&family=Pretendard:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a1f44;
+  --navy-2: #1a3a6e;
+  --gold: #c9a961;
+  --gold-soft: #e8d9b0;
+  --ink: #1a1a1a;
+  --paper: #fafaf7;
+  --paper-2: #f3f1ea;
+  --line: rgba(10, 31, 68, 0.12);
+  --accent: #d64545;
+  --teal: #0f6e56;
+  --teal-soft: #e1f5ee;
+  --purple: #534ab7;
+  --purple-soft: #eeedfe;
+  --coral: #993c1d;
+  --coral-soft: #faece7;
+  --amber: #854f0b;
+  --amber-soft: #faeeda;
+  --gray-soft: #f1efe8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 130px; }
+body {
+  font-family: 'Pretendard', -apple-system, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+.serif { font-family: 'Noto Serif KR', serif; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+/* ===== Top Bar ===== */
+.topbar { background: var(--navy); color: rgba(255,255,255,0.85); font-size: 12px; padding: 8px 0; }
+.topbar-inner { max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; justify-content: space-between; align-items: center; }
+.topbar a { color: inherit; text-decoration: none; margin-left: 18px; opacity: 0.8; transition: opacity 0.2s; }
+.topbar a:hover { opacity: 1; }
+
+/* ===== Header ===== */
+header {
+  background: rgba(255,255,255,0.96);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+.header-inner { max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; justify-content: space-between; align-items: center; height: 84px; }
+.logo { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); cursor: pointer; }
+.logo-mark {
+  width: 44px; height: 44px;
+  background: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold);
+  font-family: 'Noto Serif KR', serif;
+  font-weight: 900;
+  font-size: 20px;
+  position: relative;
+}
+.logo-mark::after { content: ''; position: absolute; inset: 3px; border: 1px solid var(--gold); }
+.logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+.logo-text .ko { font-family: 'Noto Serif KR', serif; font-weight: 700; font-size: 16px; color: var(--navy); }
+.logo-text .sub { font-size: 11px; color: #666; letter-spacing: 0.05em; margin-top: 2px; }
+
+nav ul { list-style: none; display: flex; gap: 4px; }
+nav a {
+  color: var(--ink);
+  text-decoration: none;
+  padding: 10px 18px;
+  font-weight: 500;
+  font-size: 14.5px;
+  transition: all 0.2s;
+  position: relative;
+}
+nav a:hover { color: var(--navy); }
+nav a:hover::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 18px; right: 18px;
+  height: 2px;
+  background: var(--gold);
+}
+
+/* ===== Hero ===== */
+.hero {
+  background: var(--navy);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  padding: 100px 0 120px;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(201,169,97,0.12) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(26,58,110,0.5) 0%, transparent 50%);
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 28px;
+  text-transform: uppercase;
+}
+.hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
+.hero h1 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin-bottom: 28px;
+}
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero p.lead {
+  font-size: 17px;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 40px;
+  max-width: 580px;
+}
+.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.25s;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+.btn-primary { background: var(--gold); color: var(--navy); }
+.btn-primary:hover { background: white; transform: translateY(-2px); }
+.btn-ghost { background: transparent; color: white; border: 1px solid rgba(255,255,255,0.3); }
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-emblem { position: relative; aspect-ratio: 1; max-width: 420px; margin-left: auto; }
+.emblem-ring {
+  position: absolute; inset: 0;
+  border: 1px solid rgba(201,169,97,0.3);
+  border-radius: 50%;
+  animation: rotate 60s linear infinite;
+}
+.emblem-ring::before {
+  content: '광주보건대학교 · GWANGJU HEALTH UNIVERSITY · AI 대학혁신본부 · ';
+  position: absolute; inset: -10px;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  opacity: 0.6;
+}
+.emblem-ring-2 {
+  position: absolute; inset: 30px;
+  border: 1px dashed rgba(201,169,97,0.2);
+  border-radius: 50%;
+  animation: rotate 80s linear infinite reverse;
+}
+.emblem-core {
+  position: absolute; inset: 60px;
+  background: linear-gradient(135deg, var(--navy-2), var(--navy));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  border: 2px solid var(--gold);
+}
+.emblem-core .glyph {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 90px;
+  color: var(--gold);
+  font-weight: 900;
+  line-height: 1;
+}
+.emblem-core .label {
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  color: rgba(255,255,255,0.7);
+  margin-top: 12px;
+}
+@keyframes rotate { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+/* ===== KPI Bar ===== */
+.kpi-bar {
+  background: var(--paper-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 50px 0;
+}
+.kpi-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.kpi-cell { text-align: center; padding: 0 30px; border-right: 1px solid var(--line); }
+.kpi-cell:last-child { border-right: none; }
+.kpi-num {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1;
+}
+.kpi-num .unit { font-size: 18px; color: var(--gold); margin-left: 4px; }
+.kpi-label { font-size: 13px; color: #666; margin-top: 12px; letter-spacing: 0.05em; }
+
+/* ===== Section base ===== */
+.major-section { padding: 110px 0; position: relative; }
+.major-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 60px; height: 4px;
+  background: var(--gold);
+}
+.section-bg-white { background: white; }
+.section-bg-paper { background: var(--paper-2); }
+
+.container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+/* Major section header (the 4 main categories) */
+.major-head {
+  text-align: center;
+  margin-bottom: 80px;
+  position: relative;
+}
+.major-num {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 14px;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+.major-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.major-en {
+  font-size: 13px;
+  letter-spacing: 0.25em;
+  color: #888;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.major-desc {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.85;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Sub-section header (within major sections) */
+.sub-head {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 36px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.sub-tag {
+  font-family: 'Noto Serif KR', serif;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+}
+.sub-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.sub-desc {
+  font-size: 14px;
+  color: #666;
+  margin-left: auto;
+  text-align: right;
+  max-width: 400px;
+}
+
+/* ===== Section 1: 본부 소개 ===== */
+.greeting-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 50px; align-items: stretch; margin-bottom: 80px; }
+.greeting-img {
+  background: linear-gradient(135deg, var(--navy), var(--navy-2));
+  padding: 40px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  min-height: 380px;
+}
+.greeting-img::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 30% 20%, rgba(201,169,97,0.15) 0%, transparent 60%); }
+.greeting-img .name { position: relative; }
+.greeting-img .name-en { font-size: 11px; color: var(--gold); letter-spacing: 0.2em; }
+.greeting-img .name-ko { font-family: 'Noto Serif KR', serif; font-size: 28px; font-weight: 700; margin-top: 6px; }
+.greeting-img .pos { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 4px; }
+.greeting-text .quote {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 26px;
+  line-height: 1.5;
+  color: var(--navy);
+  margin-bottom: 28px;
+  border-left: 3px solid var(--gold);
+  padding-left: 24px;
+}
+.greeting-text p { font-size: 14.5px; color: #444; margin-bottom: 16px; line-height: 1.95; }
+.greeting-text .signature { margin-top: 28px; font-family: 'Noto Serif KR', serif; font-size: 16px; color: var(--navy); font-weight: 600; }
+
+.dual-msg { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.msg-card {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 36px 32px;
+  border-top: 3px solid var(--gold);
+}
+.msg-card .role { font-size: 11px; letter-spacing: 0.2em; color: var(--gold); font-weight: 600; }
+.msg-card h4 { font-family: 'Noto Serif KR', serif; font-size: 22px; color: var(--navy); margin: 8px 0 18px; }
+.msg-card p { font-size: 14px; color: #555; line-height: 1.85; }
+
+.vision-block {
+  background: var(--paper-2);
+  padding: 60px;
+  border-left: 4px solid var(--gold);
+  margin-bottom: 60px;
+}
+.vision-block .label { font-size: 12px; letter-spacing: 0.25em; color: var(--gold); margin-bottom: 16px; font-weight: 600; }
+.vision-block h3 { font-family: 'Noto Serif KR', serif; font-size: 36px; color: var(--navy); line-height: 1.4; margin-bottom: 20px; }
+.vision-block p { font-size: 15px; color: #555; line-height: 2; max-width: 800px; }
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--line);
+  margin-bottom: 60px;
+}
+.mission { padding: 32px 28px; border-right: 1px solid var(--line); background: white; }
+.mission:last-child { border-right: none; }
+.mission .icon { font-family: 'Noto Serif KR', serif; font-size: 32px; color: var(--gold); margin-bottom: 16px; }
+.mission h4 { font-family: 'Noto Serif KR', serif; font-size: 18px; color: var(--navy); margin-bottom: 10px; }
+.mission p { font-size: 13px; color: #666; line-height: 1.75; }
+
+.org-chart { padding: 50px; background: white; border: 1px solid var(--line); margin-bottom: 60px; }
+.org-tier { display: flex; justify-content: center; gap: 16px; margin-bottom: 30px; flex-wrap: wrap; }
+.org-tier-line { height: 30px; border-left: 1px solid var(--line); width: 1px; margin: 0 auto; }
+.org-box { padding: 20px 28px; border: 1px solid var(--line); text-align: center; background: white; min-width: 170px; }
+.org-box.head { background: var(--navy); color: white; border-color: var(--navy); padding: 28px 36px; }
+.org-box.head .name { font-family: 'Noto Serif KR', serif; font-size: 20px; font-weight: 700; }
+.org-box.head .desc { font-size: 12px; color: var(--gold); letter-spacing: 0.1em; margin-top: 6px; }
+.org-box.lvl-2 { background: var(--paper-2); border-top: 3px solid var(--gold); }
+.org-box.lvl-2 .name { font-family: 'Noto Serif KR', serif; font-size: 16px; color: var(--navy); font-weight: 700; }
+.org-box.lvl-2 .desc { font-size: 11px; color: #666; margin-top: 6px; }
+.org-box.lvl-3 .name { font-size: 13.5px; color: var(--ink); font-weight: 600; }
+.org-box.lvl-3 .desc { font-size: 11px; color: #888; margin-top: 4px; }
+
+.contact-grid { display: grid; grid-template-columns: 1.3fr 1fr; border: 1px solid var(--line); }
+.contact-map {
+  background: linear-gradient(135deg, var(--navy), var(--navy-2));
+  min-height: 320px;
+  position: relative;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.contact-map::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 30px 30px; }
+.map-pin { position: relative; text-align: center; color: white; }
+.map-pin .marker {
+  width: 70px; height: 70px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 30px;
+  color: var(--gold);
+  margin: 0 auto 18px;
+  background: rgba(201,169,97,0.1);
+}
+.map-pin .marker::before, .map-pin .marker::after {
+  content: '';
+  position: absolute;
+  width: 70px; height: 70px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  animation: ripple 2.5s ease-out infinite;
+}
+.map-pin .marker::after { animation-delay: 1.25s; }
+@keyframes ripple { 0% { transform: translateX(-50%) scale(1); opacity: 0.8; } 100% { transform: translateX(-50%) scale(2); opacity: 0; } }
+.map-pin .label { font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 600; }
+.map-pin .addr { font-size: 12.5px; color: rgba(255,255,255,0.7); margin-top: 4px; }
+.contact-info { padding: 36px 40px; background: white; }
+.contact-info h4 { font-family: 'Noto Serif KR', serif; font-size: 20px; color: var(--navy); margin-bottom: 24px; }
+.info-row { display: grid; grid-template-columns: 80px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+.info-row:last-child { border-bottom: none; }
+.info-row .lbl { font-size: 11px; letter-spacing: 0.1em; color: var(--gold); font-weight: 600; padding-top: 4px; }
+.info-row .val { font-size: 13.5px; color: var(--ink); line-height: 1.6; }
+.info-row .val strong { color: var(--navy); }
+
+/* ===== Section 2: AI 업무혁신 ===== */
+.agent-cat {
+  background: white;
+  border: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.agent-cat-head {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 32px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-2);
+}
+.agent-cat-head .ord { font-family: 'Noto Serif KR', serif; font-size: 32px; color: var(--gold); font-weight: 300; }
+.agent-cat-head h4 { font-family: 'Noto Serif KR', serif; font-size: 20px; color: var(--navy); margin: 0; }
+.agent-cat-head .ko { font-size: 11px; color: #666; letter-spacing: 0.1em; margin-top: 2px; }
+.agents { display: grid; grid-template-columns: repeat(2, 1fr); }
+.agent {
+  padding: 22px 28px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: background 0.2s;
+}
+.agent:nth-child(2n) { border-right: none; }
+.agent:nth-last-child(-n+2) { border-bottom: none; }
+.agent:hover { background: var(--paper); cursor: pointer; }
+.agent-icon {
+  width: 32px; height: 32px;
+  background: var(--navy);
+  color: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Noto Serif KR', serif;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.agent-text h5 { font-size: 14px; color: var(--navy); font-weight: 600; margin-bottom: 4px; }
+.agent-text p { font-size: 12.5px; color: #666; line-height: 1.6; }
+
+.tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 60px; }
+.tool {
+  padding: 32px 28px;
+  background: white;
+  border: 1px solid var(--line);
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.tool:hover { border-color: var(--navy); transform: translateY(-2px); }
+.tool .badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: var(--gold-soft);
+  color: var(--amber);
+  padding: 3px 10px;
+  margin-bottom: 14px;
+}
+.tool h5 { font-family: 'Noto Serif KR', serif; font-size: 18px; color: var(--navy); margin-bottom: 10px; }
+.tool p { font-size: 13px; color: #555; line-height: 1.75; margin-bottom: 14px; }
+.tool .download { font-size: 12px; color: var(--navy); font-weight: 600; }
+
+.proposal-form {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 40px;
+}
+.proposal-info h4 { font-family: 'Noto Serif KR', serif; font-size: 22px; color: var(--navy); margin-bottom: 16px; }
+.proposal-info p { font-size: 13.5px; color: #555; line-height: 1.85; margin-bottom: 14px; }
+.proposal-info .stat { padding: 20px; background: var(--paper-2); border-left: 3px solid var(--gold); margin-top: 16px; }
+.proposal-info .stat .num { font-family: 'Noto Serif KR', serif; font-size: 32px; color: var(--navy); font-weight: 700; }
+.proposal-info .stat .lbl { font-size: 12px; color: #666; }
+.form-row { margin-bottom: 18px; }
+.form-row label { display: block; font-size: 12px; color: var(--navy); font-weight: 600; margin-bottom: 8px; letter-spacing: 0.05em; }
+.form-row input, .form-row textarea, .form-row select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  font-family: inherit;
+  font-size: 13.5px;
+  outline: none;
+  background: white;
+}
+.form-row input:focus, .form-row textarea:focus, .form-row select:focus { border-color: var(--navy); }
+.form-row textarea { min-height: 100px; resize: vertical; }
+.form-submit {
+  background: var(--navy);
+  color: var(--gold);
+  border: none;
+  padding: 12px 28px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+.form-submit:hover { background: var(--gold); color: var(--navy); }
+
+/* ===== Section 3: AI 대학생활 ===== */
+.feature-row { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); margin-bottom: 20px; }
+.feature-row.flip { direction: rtl; }
+.feature-row.flip > * { direction: ltr; }
+.feature-img-box {
+  background: linear-gradient(135deg, var(--navy), var(--navy-2));
+  padding: 50px 40px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.feature-img-box::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 70% 30%, rgba(201,169,97,0.12) 0%, transparent 60%), linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: cover, 30px 30px, 30px 30px; }
+.feature-img-box > * { position: relative; }
+.feature-tag { display: inline-block; font-size: 11px; letter-spacing: 0.2em; color: var(--gold); border: 1px solid rgba(201,169,97,0.3); padding: 5px 12px; align-self: flex-start; margin-bottom: 20px; }
+.feature-glyph { font-family: 'Noto Serif KR', serif; font-size: 100px; color: var(--gold); font-weight: 300; line-height: 1; }
+.feature-mock {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 14px;
+  margin-top: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.7;
+}
+.feature-mock .q { color: var(--gold); }
+.feature-mock .a { color: rgba(255,255,255,0.7); margin-top: 6px; }
+.feature-content { padding: 50px 40px; background: white; display: flex; flex-direction: column; justify-content: center; }
+.feature-content .label { font-size: 11px; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 12px; font-weight: 600; }
+.feature-content h4 { font-family: 'Noto Serif KR', serif; font-size: 26px; color: var(--navy); margin-bottom: 14px; line-height: 1.3; }
+.feature-content p { font-size: 14px; color: #555; line-height: 1.85; margin-bottom: 18px; }
+.feature-content ul { list-style: none; }
+.feature-content li { font-size: 13px; color: #666; padding: 5px 0; padding-left: 16px; position: relative; }
+.feature-content li::before { content: ''; position: absolute; left: 0; top: 16px; width: 8px; height: 1px; background: var(--gold); }
+
+/* XAI 자율전공학습 - flagship sub */
+.xai-flagship {
+  background: white;
+  border: 2px solid var(--navy);
+  padding: 50px;
+  margin-top: 30px;
+  position: relative;
+}
+.xai-flagship::before {
+  content: 'FLAGSHIP';
+  position: absolute;
+  top: -12px;
+  left: 40px;
+  background: var(--navy);
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  padding: 4px 14px;
+  font-weight: 600;
+}
+.xai-flagship h4 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 28px;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+.xai-flagship .lead {
+  font-size: 14.5px;
+  color: #555;
+  line-height: 1.85;
+  margin-bottom: 30px;
+  max-width: 800px;
+}
+
+.arch-svg-wrap { width: 100%; margin: 20px 0 30px; padding: 30px; background: var(--paper-2); border: 1px solid var(--line); }
+.cache-layers { display: flex; flex-direction: column; margin: 24px 0 30px; }
+.cache-layer {
+  padding: 22px 28px;
+  border: 1px solid var(--line);
+  border-bottom: none;
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  gap: 24px;
+  align-items: center;
+}
+.cache-layer:last-child { border-bottom: 1px solid var(--line); }
+.cache-layer-1 { background: var(--gray-soft); }
+.cache-layer-2 { background: white; }
+.cache-layer-3 { background: var(--amber-soft); }
+.cache-tier { font-family: 'Noto Serif KR', serif; font-weight: 700; font-size: 12px; letter-spacing: 0.1em; color: var(--navy); text-transform: uppercase; }
+.cache-tier .num { display: inline-block; width: 24px; height: 24px; background: var(--navy); color: var(--gold); text-align: center; line-height: 24px; border-radius: 50%; margin-right: 8px; font-size: 12px; }
+.cache-content h5 { font-size: 14px; color: var(--navy); margin-bottom: 4px; font-weight: 600; }
+.cache-content p { font-size: 12.5px; color: #666; }
+.cache-cost { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; padding: 5px 10px; white-space: nowrap; }
+.cost-low { background: var(--teal-soft); color: var(--teal); }
+.cost-mid { background: var(--gold-soft); color: var(--amber); }
+.cost-high { background: var(--coral-soft); color: var(--coral); }
+
+.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.dept-card { padding: 22px; border: 1px solid var(--line); background: white; }
+.dept-card.pt { border-top: 3px solid var(--teal); }
+.dept-card.nu { border-top: 3px solid var(--purple); }
+.dept-card.em { border-top: 3px solid var(--coral); }
+.dept-card h6 { font-family: 'Noto Serif KR', serif; font-size: 16px; color: var(--navy); margin-bottom: 10px; }
+.dept-card ul { list-style: none; }
+.dept-card li { font-size: 12px; color: #666; padding: 3px 0; padding-left: 12px; position: relative; }
+.dept-card li::before { content: ''; position: absolute; left: 0; top: 12px; width: 6px; height: 1px; background: var(--gold); }
+
+/* Cost simulator */
+.sim-wrap {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  padding: 40px;
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 40px;
+}
+.sim-wrap h5 { font-family: 'Noto Serif KR', serif; font-size: 18px; color: var(--navy); margin-bottom: 20px; }
+.sim-controls { padding-right: 30px; border-right: 1px solid var(--line); }
+.control-group { margin-bottom: 22px; }
+.control-label { display: flex; justify-content: space-between; font-size: 12.5px; color: #555; margin-bottom: 8px; font-weight: 500; }
+.control-label .val { font-family: 'JetBrains Mono', monospace; color: var(--navy); font-weight: 600; }
+input[type="range"] {
+  width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: var(--line);
+  outline: none;
+  border-radius: 2px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 16px; height: 16px;
+  background: var(--navy);
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px; height: 16px;
+  background: var(--navy);
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px dashed var(--line); }
+.toggle-row label { font-size: 13px; color: var(--ink); font-weight: 500; cursor: pointer; }
+.switch { position: relative; width: 38px; height: 22px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider-sw { position: absolute; cursor: pointer; inset: 0; background: #ccc; border-radius: 22px; transition: 0.3s; }
+.slider-sw::before { content: ''; position: absolute; height: 16px; width: 16px; left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.3s; }
+.switch input:checked + .slider-sw { background: var(--navy); }
+.switch input:checked + .slider-sw::before { transform: translateX(16px); }
+
+.cost-display {
+  background: var(--navy);
+  color: white;
+  padding: 30px;
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.cost-display::before { content: ''; position: absolute; top: 0; right: 0; width: 180px; height: 180px; background: radial-gradient(circle, rgba(201,169,97,0.15), transparent 70%); }
+.cost-label { font-size: 11px; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; position: relative; }
+.cost-amount { font-family: 'Noto Serif KR', serif; font-size: 44px; font-weight: 700; margin-top: 6px; position: relative; }
+.cost-amount .currency { font-size: 20px; color: var(--gold); margin-right: 4px; }
+.cost-amount .unit { font-size: 16px; color: rgba(255,255,255,0.7); margin-left: 6px; }
+.cost-sub { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; position: relative; }
+.cost-sub-item .l { font-size: 11px; color: rgba(255,255,255,0.6); letter-spacing: 0.1em; }
+.cost-sub-item .v { font-family: 'JetBrains Mono', monospace; font-size: 16px; color: white; margin-top: 3px; }
+.savings { padding: 16px 20px; background: var(--teal-soft); border-left: 3px solid var(--teal); }
+.savings .label { font-size: 11px; color: var(--teal); letter-spacing: 0.1em; font-weight: 600; }
+.savings .val { font-family: 'Noto Serif KR', serif; font-size: 20px; color: var(--teal); margin-top: 2px; font-weight: 700; }
+
+.facility-grid { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); margin-top: 20px; }
+.fac { padding: 22px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: white; }
+.fac:nth-child(4n) { border-right: none; }
+.fac:nth-last-child(-n+4) { border-bottom: none; }
+.fac-name { font-weight: 600; font-size: 13px; color: var(--navy); margin-bottom: 6px; }
+.fac-loc { font-size: 11px; color: #888; margin-bottom: 10px; }
+.fac-status { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 3px 8px; }
+.fac-available { background: var(--teal-soft); color: var(--teal); }
+.fac-busy { background: var(--coral-soft); color: var(--coral); }
+
+/* ===== Section 4: AI 융합교육혁신원 ===== */
+.dashboard {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 36px;
+  margin-bottom: 60px;
+}
+.dash-stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); margin-bottom: 28px; }
+.dash-stat { padding: 24px; border-right: 1px solid var(--line); }
+.dash-stat:last-child { border-right: none; }
+.dash-stat .lbl { font-size: 11px; letter-spacing: 0.15em; color: #888; text-transform: uppercase; }
+.dash-stat .val { font-family: 'Noto Serif KR', serif; font-size: 32px; color: var(--navy); margin-top: 6px; font-weight: 700; }
+.dash-stat .val .unit { font-size: 14px; color: var(--gold); margin-left: 4px; }
+.dash-stat .delta { font-size: 11px; color: var(--teal); margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
+
+.dept-bar { display: grid; grid-template-columns: 180px 1fr 70px; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.dept-bar:last-child { border-bottom: none; }
+.dept-bar .dn { font-size: 13px; color: var(--navy); font-weight: 500; }
+.dept-bar .bar-bg { background: var(--paper-2); height: 10px; position: relative; overflow: hidden; }
+.dept-bar .bar-fill { background: linear-gradient(90deg, var(--navy), var(--gold)); height: 100%; transition: width 0.6s; }
+.dept-bar .pct { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--navy); font-weight: 600; text-align: right; }
+
+.course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 60px; }
+.course {
+  padding: 28px;
+  background: white;
+  border: 1px solid var(--line);
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.course:hover { border-color: var(--navy); transform: translateY(-2px); }
+.course .level { display: inline-block; font-size: 10px; background: var(--navy); color: var(--gold); padding: 3px 10px; letter-spacing: 0.05em; margin-bottom: 14px; }
+.course h5 { font-family: 'Noto Serif KR', serif; font-size: 17px; color: var(--navy); margin-bottom: 8px; line-height: 1.4; }
+.course p { font-size: 12.5px; color: #666; line-height: 1.7; margin-bottom: 14px; }
+.course .meta { font-size: 11px; color: #888; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; }
+
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 60px; }
+.case { padding: 28px 32px; background: white; border: 1px solid var(--line); border-left: 4px solid var(--gold); }
+.case-dept { font-family: 'Noto Serif KR', serif; font-size: 12px; color: var(--gold); letter-spacing: 0.1em; font-weight: 700; }
+.case h5 { font-family: 'Noto Serif KR', serif; font-size: 19px; color: var(--navy); margin: 8px 0 10px; line-height: 1.4; }
+.case p { font-size: 13px; color: #555; line-height: 1.8; margin-bottom: 14px; }
+.case .impact { display: flex; gap: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.case .impact-item .lbl { font-size: 10px; color: #888; letter-spacing: 0.1em; }
+.case .impact-item .val { font-family: 'Noto Serif KR', serif; font-size: 18px; color: var(--navy); font-weight: 700; margin-top: 2px; }
+
+.ethics-block { background: var(--navy); color: white; padding: 50px; position: relative; overflow: hidden; }
+.ethics-block::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 50px 50px; }
+.ethics-grid { position: relative; display: grid; grid-template-columns: 1fr 1.4fr; gap: 50px; }
+.ethics-grid h4 { font-family: 'Noto Serif KR', serif; font-size: 28px; line-height: 1.4; margin-bottom: 16px; }
+.ethics-grid h4 em { font-style: normal; color: var(--gold); }
+.ethics-grid .lbl { font-size: 11px; letter-spacing: 0.25em; color: var(--gold); margin-bottom: 14px; }
+.ethics-principles { list-style: none; }
+.ethics-principles li { padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.1); display: grid; grid-template-columns: 40px 1fr; gap: 18px; align-items: start; }
+.ethics-principles .num { font-family: 'Noto Serif KR', serif; color: var(--gold); font-weight: 700; font-size: 13px; }
+.ethics-principles .text { font-size: 13.5px; color: rgba(255,255,255,0.85); line-height: 1.8; }
+.ethics-principles .text strong { color: white; font-weight: 600; }
+
+/* ===== Footer ===== */
+footer { background: var(--navy); color: rgba(255,255,255,0.7); padding: 60px 0 30px; }
+.footer-grid { max-width: 1280px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+.footer-brand .logo-text .ko { color: white; }
+.footer-brand .logo-text .sub { color: rgba(255,255,255,0.5); }
+.footer-brand p { font-size: 13px; line-height: 1.9; color: rgba(255,255,255,0.6); margin-top: 20px; }
+.footer-col h4 { color: var(--gold); font-size: 13px; letter-spacing: 0.15em; margin-bottom: 18px; font-weight: 600; }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 10px; }
+.footer-col a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13.5px; cursor: pointer; }
+.footer-col a:hover { color: var(--gold); }
+.footer-bottom { max-width: 1280px; margin: 0 auto; padding: 24px 32px 0; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; color: rgba(255,255,255,0.4); display: flex; justify-content: space-between; }
+
+/* Responsive */
+@media (max-width: 960px) {
+  nav { display: none; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 38px; }
+  .major-title { font-size: 36px; }
+  .greeting-grid, .dual-msg, .feature-row, .feature-row.flip, .contact-grid { grid-template-columns: 1fr; }
+  .feature-row.flip { direction: ltr; }
+  .feature-img-box, .feature-content { padding: 30px; }
+  .agents { grid-template-columns: 1fr; }
+  .agent { border-right: none !important; }
+  .tools-grid, .course-grid, .case-grid, .dept-grid { grid-template-columns: 1fr; }
+  .kpi-grid, .mission-grid, .dash-stats { grid-template-columns: repeat(2, 1fr); }
+  .kpi-cell, .mission, .dash-stat { border-right: none; padding: 20px; }
+  .facility-grid { grid-template-columns: 1fr 1fr; }
+  .fac:nth-child(2n) { border-right: none; }
+  .fac:nth-child(4n) { border-right: 1px solid var(--line); }
+  .sim-wrap { grid-template-columns: 1fr; gap: 30px; padding: 24px; }
+  .sim-controls { padding-right: 0; border-right: none; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .ethics-grid { grid-template-columns: 1fr; gap: 30px; }
+  .ethics-block { padding: 30px; }
+  .proposal-form { grid-template-columns: 1fr; padding: 24px; gap: 24px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .cache-layer { grid-template-columns: 1fr; gap: 10px; }
+  .topbar-inner span { display: none; }
+  .sub-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .sub-desc { margin-left: 0; text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span>광주보건대학교 · 미래를 여는 보건교육의 표준</span>
+    <div>
+      <a href="#">광주보건대 본교</a>
+      <a href="#">교직원 로그인</a>
+      <a href="#">English</a>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="#top" class="logo">
+      <div class="logo-mark">光</div>
+      <div class="logo-text">
+        <span class="ko">AI대학혁신본부</span>
+        <span class="sub">GHU AI INNOVATION HUB</span>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#about">본부 소개</a></li>
+        <li><a href="#business">AI 업무혁신</a></li>
+        <li><a href="#campus">AI 대학생활</a></li>
+        <li><a href="#education">AI 융합교육혁신원</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Gwangju Health University</div>
+      <h1 class="serif">AI로 다시 쓰는<br><em>보건교육의 미래</em></h1>
+      <p class="lead">
+        광주보건대학교 AI대학혁신본부는 본부 소개, AI 업무혁신, AI 대학생활, AI 융합교육혁신원의
+        4대 영역을 통합 운영하며, 4,000여 재학생과 1,393개 산학협력 기관과 함께
+        보건교육 AI 전환의 표준을 제시합니다.
+      </p>
+      <div class="hero-cta">
+        <a href="#about" class="btn btn-primary">본부 소개 →</a>
+        <a href="#xai" class="btn btn-ghost">XAI 자율전공학습 체험</a>
+      </div>
+    </div>
+    <div class="hero-emblem">
+      <div class="emblem-ring"></div>
+      <div class="emblem-ring-2"></div>
+      <div class="emblem-core">
+        <span class="glyph">光</span>
+        <span class="label">AI · INNOVATION</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="kpi-bar">
+  <div class="kpi-grid">
+    <div class="kpi-cell">
+      <div class="kpi-num">4,000<span class="unit">명</span></div>
+      <div class="kpi-label">재학생 규모</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-num">1,393<span class="unit">곳</span></div>
+      <div class="kpi-label">산학협력 기관</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-num">42<span class="unit">개</span></div>
+      <div class="kpi-label">AI 융합 교과목</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-num">3<span class="unit">대 사업</span></div>
+      <div class="kpi-label">AID · RISE · 글로컬30</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- 1. 본부 소개 -->
+<!-- ============================================ -->
+<section class="major-section section-bg-white" id="about">
+  <div class="container">
+    <div class="major-head">
+      <div class="major-num">PART 01</div>
+      <h2 class="major-title">본부 소개</h2>
+      <div class="major-en">ABOUT THE HUB</div>
+      <p class="major-desc">총장님과 본부장님의 메시지, 'AI 기반 보건의료 혁신' 비전, 운영위원회와 실무추진단으로 구성된 조직 체계, 그리고 본부 위치를 안내합니다.</p>
+    </div>
+
+    <!-- 1-1. 인사말 -->
+    <div class="sub-head">
+      <span class="sub-tag">1-1 · 인사말</span>
+      <span class="sub-title">총장님 · 본부장님 메시지</span>
+      <span class="sub-desc">광주보건대학교가 AI 시대에 바라보는 비전과 약속을 전합니다.</span>
+    </div>
+
+    <div class="greeting-grid">
+      <div class="greeting-img">
+        <div class="name">
+          <div class="name-en">PRESIDENT'S MESSAGE</div>
+          <div class="name-ko">총장님</div>
+          <div class="pos">광주보건대학교 총장</div>
+        </div>
+      </div>
+      <div class="greeting-text">
+        <div class="quote">"AI는 도구가 아니라, 보건교육 그 자체를 다시 설계할 기회입니다."</div>
+        <p>광주보건대학교는 1972년 개교 이래 4만 5천여 명의 보건의료 인재를 사회에 배출하며, 지역사회 보건의료 발전을 선도해 왔습니다. 이제 우리는 인공지능이라는 새로운 패러다임 앞에서, 단순한 도구 도입이 아닌 교육 방식 자체의 근본적 혁신을 추구합니다.</p>
+        <p>AI대학혁신본부는 AID 전환 중점대학 사업, RISE 사업, 글로컬30 한달빛 보건연합대학이라는 세 축의 정부 지원 사업을 통합 운영하며, 4,000여 재학생과 1,393개 산학협력 기관과 함께 보건교육 AI 전환의 표준을 정립하고 있습니다.</p>
+        <div class="signature">광주보건대학교 총장</div>
+      </div>
+    </div>
+
+    <div class="dual-msg" style="margin-bottom:80px;">
+      <div class="msg-card">
+        <div class="role">PRESIDENT</div>
+        <h4>총장님 메시지</h4>
+        <p>50여 년간 축적해 온 보건교육의 노하우 위에 AI라는 새로운 가능성을 더해, 광주보건대학교는 대한민국 보건교육의 새로운 표준을 만들어가고 있습니다. 학생 중심, 교수 존중, 환자 안전을 최우선으로 하는 책임 있는 AI 전환을 약속합니다.</p>
+      </div>
+      <div class="msg-card">
+        <div class="role">DIRECTOR</div>
+        <h4>본부장님 메시지</h4>
+        <p>AI대학혁신본부는 단순히 AI 도구를 도입하는 곳이 아닙니다. 학과별 전문성을 존중하면서, 검증된 자료에 기반한 신뢰할 수 있는 AI 환경을 구축합니다. 모든 답변에 출처를 명시하는 XAI 시스템이 그 정신을 가장 잘 보여줍니다.</p>
+      </div>
+    </div>
+
+    <!-- 1-2. 비전 -->
+    <div class="sub-head">
+      <span class="sub-tag">1-2 · 비전</span>
+      <span class="sub-title">'AI 기반 보건의료 혁신' 비전 선포</span>
+      <span class="sub-desc">교육·연구·행정·지역 4대 축으로 추진하는 통합 비전입니다.</span>
+    </div>
+
+    <div class="vision-block">
+      <div class="label">VISION 2030</div>
+      <h3 class="serif">AI 기반 보건의료 혁신을 선도하는<br>대한민국 최고의 보건교육 거점</h3>
+      <p>교육 혁신, 연구 혁신, 행정 혁신, 지역 혁신의 4대 축을 중심으로, 광주보건대학교를 보건교육 AI 전환의 글로벌 표준 모델로 정립합니다. 학생·교직원·지역사회가 모두 AI 혁신의 수혜자가 되는 통합적 생태계를 구축합니다.</p>
+    </div>
+
+    <div class="mission-grid">
+      <div class="mission">
+        <div class="icon">敎</div>
+        <h4>교육 혁신</h4>
+        <p>AI 융합 교과·학과 신설 및 운영. XAI 전공보조, AI헬스케어융합학과 등.</p>
+      </div>
+      <div class="mission">
+        <div class="icon">硏</div>
+        <h4>연구 혁신</h4>
+        <p>AI 기반 보건의료 R&D 거점화. AI Sports Tech 연구센터 중심 응용 연구.</p>
+      </div>
+      <div class="mission">
+        <div class="icon">行</div>
+        <h4>행정 혁신</h4>
+        <p>AI 에이전트 기반 업무 자동화. 행정 문서, 학사 처리, 입시 상담 등.</p>
+      </div>
+      <div class="mission">
+        <div class="icon">域</div>
+        <h4>지역 혁신</h4>
+        <p>RISE 기반 지역사회 AI 보건 서비스 확산. 광주 서구청 협업 등.</p>
+      </div>
+    </div>
+
+    <!-- 1-3. 조직 체계 -->
+    <div class="sub-head">
+      <span class="sub-tag">1-3 · 조직 체계</span>
+      <span class="sub-title">본부 조직도 (운영위원회, 실무추진단)</span>
+      <span class="sub-desc">본부장 직속의 거버넌스 체계로 신속한 의사결정과 실행을 보장합니다.</span>
+    </div>
+
+    <div class="org-chart">
+      <div class="org-tier">
+        <div class="org-box head">
+          <div class="name">AI대학혁신본부</div>
+          <div class="desc">CONTROL TOWER</div>
+        </div>
+      </div>
+      <div class="org-tier-line"></div>
+      <div class="org-tier">
+        <div class="org-box lvl-2">
+          <div class="name">운영위원회</div>
+          <div class="desc">정책 심의·의결</div>
+        </div>
+        <div class="org-box lvl-2">
+          <div class="name">실무추진단</div>
+          <div class="desc">사업 실행·성과 관리</div>
+        </div>
+      </div>
+      <div class="org-tier-line"></div>
+      <div class="org-tier">
+        <div class="org-box lvl-3">
+          <div class="name">AI융합교육혁신원</div>
+          <div class="desc">교육 영역</div>
+        </div>
+        <div class="org-box lvl-3">
+          <div class="name">AI Sports Tech 연구센터</div>
+          <div class="desc">연구 영역</div>
+        </div>
+        <div class="org-box lvl-3">
+          <div class="name">데이터·인프라팀</div>
+          <div class="desc">기술 영역</div>
+        </div>
+        <div class="org-box lvl-3">
+          <div class="name">AID 사업단</div>
+          <div class="desc">사업 영역</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1-4. 오시는 길 -->
+    <div class="sub-head" style="margin-top:80px;">
+      <span class="sub-tag">1-4 · 오시는 길</span>
+      <span class="sub-title">본부 위치 안내</span>
+      <span class="sub-desc">광주보건대학교 본관 7층에 위치합니다.</span>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-map">
+        <div class="map-pin">
+          <div class="marker">光</div>
+          <div class="label">AI대학혁신본부</div>
+          <div class="addr">광주광역시 광산구 광주보건대길 73 본관 7층</div>
+        </div>
+      </div>
+      <div class="contact-info">
+        <h4 class="serif">연락처 · 운영시간</h4>
+        <div class="info-row">
+          <span class="lbl">주소</span>
+          <span class="val"><strong>광주광역시 광산구 광주보건대길 73</strong><br>광주보건대학교 본관 7층</span>
+        </div>
+        <div class="info-row">
+          <span class="lbl">전화</span>
+          <span class="val"><strong>062-958-XXXX</strong> (대표)</span>
+        </div>
+        <div class="info-row">
+          <span class="lbl">이메일</span>
+          <span class="val"><strong>ai-hub@ghu.ac.kr</strong></span>
+        </div>
+        <div class="info-row">
+          <span class="lbl">운영시간</span>
+          <span class="val"><strong>평일 09:00 - 18:00</strong> (주말·공휴일 휴무)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 2. AI 업무혁신 -->
+<!-- ============================================ -->
+<section class="major-section section-bg-paper" id="business">
+  <div class="container">
+    <div class="major-head">
+      <div class="major-num">PART 02</div>
+      <h2 class="major-title">AI 업무혁신</h2>
+      <div class="major-en">BUSINESS INNOVATION</div>
+      <p class="major-desc">교직원 행정 업무를 AI 에이전트에게 위임하여 본질적 업무에 집중할 수 있도록 합니다. 입학 상담, 학사 행정, 취업 매칭 등 업무별 맞춤형 AI 도구를 제공합니다.</p>
+    </div>
+
+    <!-- 2-1. AI 에이전트 카탈로그 -->
+    <div class="sub-head">
+      <span class="sub-tag">2-1 · AI 에이전트 카탈로그</span>
+      <span class="sub-title">업무별 맞춤형 AI 도구</span>
+      <span class="sub-desc">입학 상담, 학사 행정, 취업 매칭 등 5개 영역의 에이전트를 제공합니다.</span>
+    </div>
+
+    <div class="agent-cat">
+      <div class="agent-cat-head">
+        <div class="ord">01</div>
+        <div>
+          <h4 class="serif">입학 상담</h4>
+          <div class="ko">ADMISSIONS</div>
+        </div>
+      </div>
+      <div class="agents">
+        <div class="agent"><div class="agent-icon">問</div><div class="agent-text"><h5>입시 FAQ 챗봇</h5><p>입시 정보 24시간 응답. 학과별 모집 요강 기반 답변.</p></div></div>
+        <div class="agent"><div class="agent-icon">表</div><div class="agent-text"><h5>입시 현황 대시보드</h5><p>지원자 동향, 경쟁률, 학과별 매칭 분석 시각화.</p></div></div>
+      </div>
+    </div>
+
+    <div class="agent-cat">
+      <div class="agent-cat-head">
+        <div class="ord">02</div>
+        <div>
+          <h4 class="serif">학사 행정</h4>
+          <div class="ko">ACADEMIC AFFAIRS</div>
+        </div>
+      </div>
+      <div class="agents">
+        <div class="agent"><div class="agent-icon">出</div><div class="agent-text"><h5>출석인정 처리 봇</h5><p>출석 인정 사유 자동 분류 및 승인 워크플로우 자동화.</p></div></div>
+        <div class="agent"><div class="agent-icon">評</div><div class="agent-text"><h5>강의평가 요약 에이전트</h5><p>학생 강의평가 응답을 정성적으로 요약하여 교수에게 제공.</p></div></div>
+      </div>
+    </div>
+
+    <div class="agent-cat">
+      <div class="agent-cat-head">
+        <div class="ord">03</div>
+        <div>
+          <h4 class="serif">취업 매칭</h4>
+          <div class="ko">CAREER MATCHING</div>
+        </div>
+      </div>
+      <div class="agents">
+        <div class="agent"><div class="agent-icon">書</div><div class="agent-text"><h5>자기소개서 첨삭 봇</h5><p>학생별 진로 분야 맞춤 자기소개서 첨삭 및 강화 제안.</p></div></div>
+        <div class="agent"><div class="agent-icon">職</div><div class="agent-text"><h5>1,393개 협력기관 매칭</h5><p>학과·전공·역량 기반 산학협력 기관 자동 매칭 추천.</p></div></div>
+      </div>
+    </div>
+
+    <div class="agent-cat">
+      <div class="agent-cat-head">
+        <div class="ord">04</div>
+        <div>
+          <h4 class="serif">기획·총무</h4>
+          <div class="ko">PLANNING &amp; ADMIN</div>
+        </div>
+      </div>
+      <div class="agents">
+        <div class="agent"><div class="agent-icon">會</div><div class="agent-text"><h5>회의록 요약 에이전트</h5><p>회의 음성 또는 텍스트 입력 시 액션 아이템 자동 추출.</p></div></div>
+        <div class="agent"><div class="agent-icon">公</div><div class="agent-text"><h5>공문 분류·라우팅 봇</h5><p>접수 공문 자동 분류 후 담당 부서로 라우팅.</p></div></div>
+      </div>
+    </div>
+
+    <div class="agent-cat" style="margin-bottom:60px;">
+      <div class="agent-cat-head">
+        <div class="ord">05</div>
+        <div>
+          <h4 class="serif">산학·연구</h4>
+          <div class="ko">INDUSTRY &amp; R&amp;D</div>
+        </div>
+      </div>
+      <div class="agents">
+        <div class="agent"><div class="agent-icon">研</div><div class="agent-text"><h5>R&amp;D 공모사업 모니터링</h5><p>정부·지자체 공모사업 정보 자동 수집 및 적합도 매칭.</p></div></div>
+        <div class="agent"><div class="agent-icon">産</div><div class="agent-text"><h5>협약기관 관리 에이전트</h5><p>1,393개 산학협력 기관 관리 및 협약 갱신 알림.</p></div></div>
+      </div>
+    </div>
+
+    <!-- 2-2. 업무 자동화 툴킷 -->
+    <div class="sub-head">
+      <span class="sub-tag">2-2 · 업무 자동화 툴킷</span>
+      <span class="sub-title">즉시 다운로드하여 활용</span>
+      <span class="sub-desc">프롬프트 템플릿(공문/기획서), 엑셀 자동화 도구, AI 요약 툴.</span>
+    </div>
+
+    <div class="tools-grid">
+      <div class="tool">
+        <span class="badge">PROMPT.MD</span>
+        <h5 class="serif">프롬프트 템플릿 (공문/기획서)</h5>
+        <p>공문, 기획서, 보고서, 회의 자료 등 형식별로 검증된 프롬프트 템플릿을 제공합니다. 부서별 사용 사례 라이브러리 포함.</p>
+        <span class="download">↓ 템플릿 모음 다운로드</span>
+      </div>
+      <div class="tool">
+        <span class="badge">XLSX.GAS</span>
+        <h5 class="serif">엑셀 자동화 도구</h5>
+        <p>Google Sheets와 연동되는 Apps Script 템플릿 모음. 데이터 정제, 일정 관리, 자동 보고서 생성 등 즉시 활용 가능합니다.</p>
+        <span class="download">↓ 스크립트 패키지 다운로드</span>
+      </div>
+      <div class="tool">
+        <span class="badge">SUMMARY.AI</span>
+        <h5 class="serif">AI 요약 툴 다운로드</h5>
+        <p>긴 문서·회의록·이메일을 핵심 요약으로 변환합니다. 한국어·영어·전문 용어 보존 옵션. Chrome 확장 프로그램으로 제공.</p>
+        <span class="download">↓ 확장 프로그램 설치</span>
+      </div>
+    </div>
+
+    <!-- 2-3. 혁신 제안 게시판 -->
+    <div class="sub-head">
+      <span class="sub-tag">2-3 · 혁신 제안 게시판</span>
+      <span class="sub-title">교직원 직접 제안 창구</span>
+      <span class="sub-desc">필요한 AI 에이전트나 업무 개선안을 직접 제안하실 수 있습니다.</span>
+    </div>
+
+    <div class="proposal-form">
+      <div class="proposal-info">
+        <h4 class="serif">교직원의 아이디어로<br>혁신을 만듭니다</h4>
+        <p>현장에서 가장 절실한 도구가 무엇인지는 현장이 가장 잘 압니다. 본부는 채택된 제안을 분기별로 개발 우선순위에 반영합니다.</p>
+        <div class="stat">
+          <div class="num">37건</div>
+          <div class="lbl">2026년 1분기 채택 제안</div>
+        </div>
+      </div>
+      <form onsubmit="event.preventDefault(); alert('제안이 접수되었습니다. (데모)')">
+        <div class="form-row">
+          <label>제안자 (소속·직위)</label>
+          <input type="text" placeholder="예: 교무처 김○○ 주임">
+        </div>
+        <div class="form-row">
+          <label>제안 영역</label>
+          <select>
+            <option>입학 상담</option>
+            <option>학사 행정</option>
+            <option>취업 매칭</option>
+            <option>기획·총무</option>
+            <option>산학·연구</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>제안 내용</label>
+          <textarea placeholder="해결하고 싶은 업무 문제와 원하는 AI 도구의 동작을 설명해주세요."></textarea>
+        </div>
+        <button class="form-submit" type="submit">제안 접수</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 3. AI 대학생활 -->
+<!-- ============================================ -->
+<section class="major-section section-bg-white" id="campus">
+  <div class="container">
+    <div class="major-head">
+      <div class="major-num">PART 03</div>
+      <h2 class="major-title">AI 대학생활</h2>
+      <div class="major-en">CAMPUS LIFE WITH AI</div>
+      <p class="major-desc">AI 학사행정 챗봇, XAI 기반 자율전공학습 보조 AI, 교내 시설·장비 예약까지. 학생이 캠퍼스에서 마주하는 모든 순간에 AI가 함께합니다.</p>
+    </div>
+
+    <!-- 3-1. AI 학사행정챗봇 -->
+    <div class="sub-head">
+      <span class="sub-tag">3-1 · AI 학사행정챗봇</span>
+      <span class="sub-title">학사 규정 RAG 챗봇</span>
+      <span class="sub-desc">학사 규정·지침의 데이터베이스 형태와 학과별 자주 묻는 질의 구분 및 대화형 챗봇.</span>
+    </div>
+
+    <div class="feature-row">
+      <div class="feature-img-box">
+        <div>
+          <div class="feature-tag">ACADEMIC CHATBOT</div>
+          <div class="feature-glyph">問</div>
+        </div>
+        <div class="feature-mock">
+          <div class="q">▸ 휴학 신청은 언제까지 해야 하나요?</div>
+          <div class="a">학기 시작 후 4주 이내 신청 가능합니다. 일반휴학은 학사정보시스템에서, 군입대 휴학은 추가 서류와 함께 교무처 직접 방문이 필요합니다. [학사 규정 제24조 출처]</div>
+        </div>
+      </div>
+      <div class="feature-content">
+        <div class="label">01 / ACADEMIC AFFAIRS CHATBOT</div>
+        <h4 class="serif">AI 학사행정챗봇</h4>
+        <p>학사 규정과 지침을 데이터베이스화하여, 학과별 자주 묻는 질의에 24시간 즉시 응답합니다. 답변에는 항상 규정 출처가 명시됩니다.</p>
+        <ul>
+          <li>학사 규정·지침 RAG 데이터베이스</li>
+          <li>학과별 FAQ 큐레이션 분리</li>
+          <li>대화형 챗봇 인터페이스</li>
+          <li>출처 자동 표시 (조항·페이지)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 3-2. AI 자율전공학습 (XAI) -->
+    <div class="sub-head" style="margin-top:60px;" id="xai">
+      <span class="sub-tag">3-2 · AI 자율전공학습</span>
+      <span class="sub-title">Explain AI (XAI) 활용 전공교육 보조 AI</span>
+      <span class="sub-desc">학과별 검증 자료 기반 RAG. 출처 명시로 신뢰성 확보.</span>
+    </div>
+
+    <div class="xai-flagship">
+      <h4 class="serif">Explain AI (XAI)를 활용한 전공교육 보조 AI</h4>
+      <p class="lead">학과별 교재·논문·임상 가이드라인만을 근거로 답변하며, 모든 응답에 출처를 명시합니다. 데이터는 광주보건대 자체 서버에 보관되고 Claude API가 답변 생성을 담당하는 하이브리드 구조로 데이터 주권과 답변 품질을 동시에 확보합니다.</p>
+
+      <h5 style="font-family:'Noto Serif KR',serif;font-size:18px;color:var(--navy);margin:30px 0 10px;">아키텍처 — 학교 자체 서버 + Claude API 하이브리드</h5>
+      <div class="arch-svg-wrap">
+        <svg width="100%" viewBox="0 0 1000 480" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M2 1L9 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round"/>
+            </marker>
+          </defs>
+          <g>
+            <rect x="40" y="40" width="140" height="64" rx="4" fill="#f1efe8" stroke="#0a1f44" stroke-width="0.5"/>
+            <text x="110" y="68" text-anchor="middle" font-family="Noto Serif KR" font-weight="700" font-size="16" fill="#0a1f44">학생</text>
+            <text x="110" y="88" text-anchor="middle" font-family="Pretendard" font-size="11" fill="#666">전공 질문 입력</text>
+          </g>
+          <g>
+            <rect x="40" y="160" width="540" height="280" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="0.8" stroke-dasharray="6 4"/>
+            <text x="60" y="188" font-family="Noto Serif KR" font-weight="700" font-size="15" fill="#0f6e56">광주보건대 자체 서버</text>
+            <text x="60" y="206" font-family="Pretendard" font-size="11" fill="#0f6e56" opacity="0.7">데이터 주권 영역 · 외부 유출 차단</text>
+            <rect x="80" y="230" width="160" height="60" rx="3" fill="white" stroke="#0a1f44" stroke-width="0.5"/>
+            <text x="160" y="255" text-anchor="middle" font-family="Pretendard" font-weight="600" font-size="13" fill="#0a1f44">웹 인터페이스</text>
+            <text x="160" y="273" text-anchor="middle" font-family="Pretendard" font-size="11" fill="#666">XAI 전공 챗봇 UI</text>
+            <rect x="280" y="230" width="160" height="60" rx="3" fill="white" stroke="#0a1f44" stroke-width="0.5"/>
+            <text x="360" y="255" text-anchor="middle" font-family="Pretendard" font-weight="600" font-size="13" fill="#0a1f44">임베딩 변환</text>
+            <text x="360" y="273" text-anchor="middle" font-family="Pretendard" font-size="11" fill="#666">질문 → 벡터화</text>
+            <rect x="80" y="330" width="160" height="78" rx="3" fill="white" stroke="#534ab7" stroke-width="0.5"/>
+            <text x="160" y="356" text-anchor="middle" font-family="Pretendard" font-weight="600" font-size="13" fill="#0a1f44">벡터 DB</text>
+            <text x="160" y="374" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#534ab7">pgvector</text>
+            <text x="160" y="392" text-anchor="middle" font-family="Pretendard" font-size="11" fill="#666">교재·논문·가이드라인</text>
+            <rect x="280" y="330" width="160" height="78" rx="3" fill="white" stroke="#534ab7" stroke-width="0.5"/>
+            <text x="360" y="356" text-anchor="middle" font-family="Pretendard" font-weight="600" font-size="13" fill="#0a1f44">유사 청크 검색</text>
+            <text x="360" y="374" text-anchor="middle" font-family="Pretendard" font-size="11" fill="#666">상위 3~5개 단락</text>
+            <text x="360" y="392" text-anchor="middle" font-family="Pretendard" font-size="11" fill="#666">출처 메타데이터 포함</text>
+          </g>
+          <g>
+            <rect x="640" y="200" width="320" height="200" rx="6" fill="#faeeda" stroke="#854f0b" stroke-width="0.8" stroke-dasharray="6 4"/>
+            <text x="660" y="228" font-family="Noto Serif KR" font-weight="700" font-size="15" fill="#854f0b">Claude API</text>
+            <text x="660" y="246" font-family="Pretendard" font-size="11" fill="#854f0b" opacity="0.7">Anthropic 클라우드 · ZDR 적용</text>
+            <rect x="660" y="266" width="280" height="115" rx="3" fill="white" stroke="#854f0b" stroke-width="0.5"/>
+            <text x="800" y="294" text-anchor="middle" font-family="Pretendard" font-weight="600" font-size="14" fill="#0a1f44">답변 생성</text>
+            <text x="800" y="316" text-anchor="middle" font-family="Pretendard" font-size="12" fill="#666">검색된 자료만 근거로 답변</text>
+            <text x="800" y="334" text-anchor="middle" font-family="Pretendard" font-size="12" fill="#666">출처 인용 표시</text>
+            <text x="800" y="352" text-anchor="middle" font-family="Pretendard" font-size="12" fill="#666">사용량만큼 과금</text>
+            <text x="800" y="370" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#854f0b">claude-sonnet-4-6 / haiku-4-5</text>
+          </g>
+          <line x1="110" y1="104" x2="160" y2="226" stroke="#0a1f44" stroke-width="1" marker-end="url(#arrow)"/>
+          <line x1="240" y1="260" x2="276" y2="260" stroke="#0a1f44" stroke-width="1" marker-end="url(#arrow)"/>
+          <line x1="360" y1="290" x2="360" y2="326" stroke="#0a1f44" stroke-width="1" marker-end="url(#arrow)"/>
+          <line x1="276" y1="370" x2="244" y2="370" stroke="#534ab7" stroke-width="1" marker-end="url(#arrow)"/>
+          <line x1="444" y1="360" x2="656" y2="320" stroke="#854f0b" stroke-width="1" marker-end="url(#arrow)"/>
+          <text x="540" y="335" text-anchor="middle" font-family="Pretendard" font-size="11" fill="#854f0b" font-weight="600">자료 전달</text>
+          <path d="M 660 290 Q 480 130 240 250" stroke="#0a1f44" stroke-width="1" fill="none" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+          <text x="450" y="135" text-anchor="middle" font-family="Pretendard" font-size="12" fill="#0a1f44" font-weight="600">정리된 답변 + 출처</text>
+        </svg>
+      </div>
+
+      <h5 style="font-family:'Noto Serif KR',serif;font-size:18px;color:var(--navy);margin:30px 0 10px;">3계층 캐시 구조 — 운영비 73% 절감</h5>
+      <div class="cache-layers">
+        <div class="cache-layer cache-layer-1">
+          <div class="cache-tier"><span class="num">1</span>공통 캐시</div>
+          <div class="cache-content">
+            <h5>대학 윤리·저작권 가이드 + 답변 형식 규칙</h5>
+            <p>모든 학과 학생이 호출할 때마다 재활용. 한 번 캐시되면 전 학과가 1/10 가격으로 처리.</p>
+          </div>
+          <div class="cache-cost cost-low">10% 단가</div>
+        </div>
+        <div class="cache-layer cache-layer-2">
+          <div class="cache-tier"><span class="num">2</span>학과별 캐시</div>
+          <div class="cache-content">
+            <h5>학과 전용 시스템 프롬프트 + 핵심 교재 + 국시 출제 기준</h5>
+            <p>같은 학과 학생들끼리만 공유. 학과별로 답변 톤·근거 자료가 분리되어 정확도 확보.</p>
+          </div>
+          <div class="cache-cost cost-mid">10% 단가</div>
+        </div>
+        <div class="cache-layer cache-layer-3">
+          <div class="cache-tier"><span class="num">3</span>실시간 입력</div>
+          <div class="cache-content">
+            <h5>학생 질문 + RAG 검색된 청크</h5>
+            <p>질문마다 매번 다르므로 캐시 불가. 풀가격 과금되지만 분량이 작아 비용 영향 미미.</p>
+          </div>
+          <div class="cache-cost cost-high">100% 단가</div>
+        </div>
+      </div>
+
+      <div class="dept-grid">
+        <div class="dept-card pt">
+          <h6>물리치료학과</h6>
+          <ul>
+            <li>전용 시스템 프롬프트</li>
+            <li>PT 핵심 교재</li>
+            <li>국시 출제 기준</li>
+            <li>임상 가이드라인</li>
+          </ul>
+        </div>
+        <div class="dept-card nu">
+          <h6>간호학과</h6>
+          <ul>
+            <li>전용 시스템 프롬프트</li>
+            <li>간호 핵심 교재</li>
+            <li>국시 출제 기준</li>
+            <li>간호술기 매뉴얼</li>
+          </ul>
+        </div>
+        <div class="dept-card em">
+          <h6>응급구조학과</h6>
+          <ul>
+            <li>전용 시스템 프롬프트</li>
+            <li>응급의학 교재</li>
+            <li>국시 출제 기준</li>
+            <li>프로토콜 매뉴얼</li>
+          </ul>
+        </div>
+      </div>
+
+      <h5 style="font-family:'Noto Serif KR',serif;font-size:18px;color:var(--navy);margin:30px 0 10px;">월 운영비 시뮬레이터</h5>
+      <div class="sim-wrap">
+        <div class="sim-controls">
+          <h5>운영 변수 조정</h5>
+          <div class="control-group">
+            <div class="control-label"><span>재학생 수</span><span class="val" id="v-students">4,000명</span></div>
+            <input type="range" id="students" min="1000" max="8000" step="500" value="4000">
+          </div>
+          <div class="control-group">
+            <div class="control-label"><span>학생당 일일 질의</span><span class="val" id="v-queries">3회</span></div>
+            <input type="range" id="queries" min="1" max="10" step="1" value="3">
+          </div>
+          <div class="control-group">
+            <div class="control-label"><span>월 운영일수</span><span class="val" id="v-days">20일</span></div>
+            <input type="range" id="days" min="10" max="30" step="1" value="20">
+          </div>
+          <div class="control-group">
+            <div class="control-label"><span>Sonnet 비율</span><span class="val" id="v-sonnet">70%</span></div>
+            <input type="range" id="sonnet" min="0" max="100" step="10" value="70">
+          </div>
+          <div class="toggle-row">
+            <label for="cache">Prompt Caching</label>
+            <label class="switch"><input type="checkbox" id="cache" checked><span class="slider-sw"></span></label>
+          </div>
+          <div class="toggle-row">
+            <label for="batch">Batch API (50% 추가 할인)</label>
+            <label class="switch"><input type="checkbox" id="batch"><span class="slider-sw"></span></label>
+          </div>
+        </div>
+        <div class="sim-output">
+          <h5>예상 비용</h5>
+          <div class="cost-display">
+            <div class="cost-label">월 예상 API 비용</div>
+            <div class="cost-amount"><span class="currency">₩</span><span id="cost-month">2,800,000</span><span class="unit">원</span></div>
+            <div class="cost-sub">
+              <div class="cost-sub-item">
+                <div class="l">학생 1인당 월</div>
+                <div class="v" id="cost-per-student">₩700</div>
+              </div>
+              <div class="cost-sub-item">
+                <div class="l">질의 1회당</div>
+                <div class="v" id="cost-per-query">₩12</div>
+              </div>
+            </div>
+          </div>
+          <div class="savings">
+            <div class="label">최적화 절감액</div>
+            <div class="val" id="savings-pct">월 800만원 (74%)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-3. 교내 시설·장비 예약 -->
+    <div class="sub-head" style="margin-top:80px;">
+      <span class="sub-tag">3-3 · 교내 시설·장비 예약</span>
+      <span class="sub-title">실시간 대여 현황 대시보드</span>
+      <span class="sub-desc">스터디룸, 회의실, 시설과 각 강의실 및 학과간 강의실 대여 현황을 한눈에.</span>
+    </div>
+
+    <div class="feature-row flip">
+      <div class="feature-img-box">
+        <div>
+          <div class="feature-tag">FACILITY RESERVATION</div>
+          <div class="feature-glyph">場</div>
+        </div>
+        <div class="feature-mock">
+          <div class="q">▸ 내일 오후 스터디룸 예약 가능?</div>
+          <div class="a">중앙도서관 3층 스터디룸 5/8 이용 가능. 가장 인기 있는 시간대는 14~16시이며, 14:00 슬롯은 현재 예약 가능합니다.</div>
+        </div>
+      </div>
+      <div class="feature-content">
+        <div class="label">03 / FACILITY RESERVATION</div>
+        <h4 class="serif">교내 시설·장비 예약</h4>
+        <p>스터디룸, 회의실, 시설과 각 강의실 및 학과간 강의실 대여 현황을 실시간 대시보드로 확인하고 즉시 예약합니다.</p>
+        <ul>
+          <li>중앙도서관 스터디룸</li>
+          <li>회의실 및 세미나실</li>
+          <li>학과별 강의실·실습실</li>
+          <li>학과 간 강의실 공유</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="facility-grid">
+      <div class="fac">
+        <div class="fac-name">중앙도서관 스터디룸 A-1</div>
+        <div class="fac-loc">중앙도서관 3층</div>
+        <span class="fac-status fac-available">● 예약 가능</span>
+      </div>
+      <div class="fac">
+        <div class="fac-name">중앙도서관 스터디룸 A-2</div>
+        <div class="fac-loc">중앙도서관 3층</div>
+        <span class="fac-status fac-busy">● 사용 중</span>
+      </div>
+      <div class="fac">
+        <div class="fac-name">PT 임상실습실</div>
+        <div class="fac-loc">보건관 2층</div>
+        <span class="fac-status fac-available">● 예약 가능</span>
+      </div>
+      <div class="fac">
+        <div class="fac-name">간호 시뮬레이션 센터</div>
+        <div class="fac-loc">보건관 4층</div>
+        <span class="fac-status fac-busy">● 강의 중</span>
+      </div>
+      <div class="fac">
+        <div class="fac-name">대회의실 B</div>
+        <div class="fac-loc">본관 7층</div>
+        <span class="fac-status fac-available">● 예약 가능</span>
+      </div>
+      <div class="fac">
+        <div class="fac-name">응급구조 시뮬레이션실</div>
+        <div class="fac-loc">보건관 5층</div>
+        <span class="fac-status fac-available">● 예약 가능</span>
+      </div>
+      <div class="fac">
+        <div class="fac-name">컨벤션홀</div>
+        <div class="fac-loc">학생회관 1층</div>
+        <span class="fac-status fac-busy">● 행사 중</span>
+      </div>
+      <div class="fac">
+        <div class="fac-name">AI 실습실</div>
+        <div class="fac-loc">디지털관 3층</div>
+        <span class="fac-status fac-available">● 예약 가능</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 4. AI 융합교육혁신원 -->
+<!-- ============================================ -->
+<section class="major-section section-bg-paper" id="education">
+  <div class="container">
+    <div class="major-head">
+      <div class="major-num">PART 04</div>
+      <h2 class="major-title">AI 융합교육혁신원</h2>
+      <div class="major-en">EDUCATION INNOVATION INSTITUTE</div>
+      <p class="major-desc">학교 전체와 학과별 AI 융합교육 대시보드, 전 구성원 대상 온라인 AI 교육, 학과별·부서별 AI 활용 우수사례, 그리고 우리 대학 AI 윤리 선언문을 운영합니다.</p>
+    </div>
+
+    <!-- 4-1. AI 융합교육 대시보드 -->
+    <div class="sub-head">
+      <span class="sub-tag">4-1 · AI 융합교육 대시보드</span>
+      <span class="sub-title">학교 전체 / 학과별 AI 융합교육 현황</span>
+      <span class="sub-desc">인터랙티브 페이지로 학교의 AI 전환 현황을 시각화합니다.</span>
+    </div>
+
+    <div class="dashboard">
+      <div class="dash-stats">
+        <div class="dash-stat">
+          <div class="lbl">AI 융합 교과목</div>
+          <div class="val">42<span class="unit">개</span></div>
+          <div class="delta">▲ +12 (전년 대비)</div>
+        </div>
+        <div class="dash-stat">
+          <div class="lbl">AI 교육 이수 학생</div>
+          <div class="val">2,847<span class="unit">명</span></div>
+          <div class="delta">▲ 71% 이수율</div>
+        </div>
+        <div class="dash-stat">
+          <div class="lbl">AI 인증 교직원</div>
+          <div class="val">186<span class="unit">명</span></div>
+          <div class="delta">▲ 전체의 84%</div>
+        </div>
+        <div class="dash-stat">
+          <div class="lbl">월 에이전트 사용</div>
+          <div class="val">37,420<span class="unit">건</span></div>
+          <div class="delta">▲ +18% (MoM)</div>
+        </div>
+      </div>
+
+      <h5 style="font-family:'Noto Serif KR',serif;color:var(--navy);margin-bottom:14px;font-size:16px;">학과별 AI 융합교육 도입률</h5>
+      <div class="dept-bar"><span class="dn">물리치료학과</span><div class="bar-bg"><div class="bar-fill" style="width:92%"></div></div><span class="pct">92%</span></div>
+      <div class="dept-bar"><span class="dn">간호학과</span><div class="bar-bg"><div class="bar-fill" style="width:88%"></div></div><span class="pct">88%</span></div>
+      <div class="dept-bar"><span class="dn">응급구조학과</span><div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div><span class="pct">85%</span></div>
+      <div class="dept-bar"><span class="dn">노인운동처방학과</span><div class="bar-bg"><div class="bar-fill" style="width:96%"></div></div><span class="pct">96%</span></div>
+      <div class="dept-bar"><span class="dn">작업치료학과</span><div class="bar-bg"><div class="bar-fill" style="width:78%"></div></div><span class="pct">78%</span></div>
+      <div class="dept-bar"><span class="dn">치위생과</span><div class="bar-bg"><div class="bar-fill" style="width:72%"></div></div><span class="pct">72%</span></div>
+      <div class="dept-bar"><span class="dn">방사선과</span><div class="bar-bg"><div class="bar-fill" style="width:68%"></div></div><span class="pct">68%</span></div>
+    </div>
+
+    <!-- 4-2. 온라인 AI 교육 -->
+    <div class="sub-head">
+      <span class="sub-tag">4-2 · 온라인 AI 교육</span>
+      <span class="sub-title">전 구성원 대상 AI 교육 과정</span>
+      <span class="sub-desc">전 구성원 대상 기초 AI 온라인 강좌와 생성형 AI 활용 가이드.</span>
+    </div>
+
+    <div class="course-grid">
+      <div class="course">
+        <span class="level">BEGINNER</span>
+        <h5 class="serif">AI 리터러시 기초</h5>
+        <p>AI가 무엇이고 어떻게 작동하는지, 보건의료 분야에서 어떤 변화를 가져오는지를 다루는 입문 과정입니다.</p>
+        <div class="meta"><span>총 8주차 · 24차시</span><span>초급</span></div>
+      </div>
+      <div class="course">
+        <span class="level">CORE</span>
+        <h5 class="serif">생성형 AI 활용 가이드</h5>
+        <p>ChatGPT, Claude 등 생성형 AI를 학습·연구·업무에 효과적이고 윤리적으로 활용하는 방법을 익힙니다.</p>
+        <div class="meta"><span>총 6주차 · 18차시</span><span>중급</span></div>
+      </div>
+      <div class="course">
+        <span class="level">ADVANCED</span>
+        <h5 class="serif">보건의료 AI 응용</h5>
+        <p>의료영상 분석, 임상 의사결정 지원, 디지털 헬스케어 등 보건의료 분야 AI 응용 사례를 심화 학습합니다.</p>
+        <div class="meta"><span>총 10주차 · 30차시</span><span>고급</span></div>
+      </div>
+      <div class="course">
+        <span class="level">FACULTY</span>
+        <h5 class="serif">교수자를 위한 AI 교수법</h5>
+        <p>강의 설계, 평가, 학생 피드백에 AI를 통합하는 실전 노하우를 다룹니다. 교직원 전용.</p>
+        <div class="meta"><span>총 4주차 · 12차시</span><span>교직원</span></div>
+      </div>
+      <div class="course">
+        <span class="level">ETHICS</span>
+        <h5 class="serif">AI 윤리와 저작권</h5>
+        <p>학술 연구와 교육에서 AI를 사용할 때 지켜야 할 윤리 기준과 저작권 가이드라인을 학습합니다.</p>
+        <div class="meta"><span>총 3주차 · 9차시</span><span>전체</span></div>
+      </div>
+      <div class="course">
+        <span class="level">PRACTICAL</span>
+        <h5 class="serif">프롬프트 엔지니어링 실습</h5>
+        <p>좋은 프롬프트와 나쁜 프롬프트의 차이를 배우고, 보건의료 전공 분야 활용 패턴을 익힙니다.</p>
+        <div class="meta"><span>총 4주차 · 12차시</span><span>중급</span></div>
+      </div>
+    </div>
+
+    <!-- 4-3. AI 활용사례 -->
+    <div class="sub-head">
+      <span class="sub-tag">4-3 · AI 활용사례</span>
+      <span class="sub-title">학과별/부서별 AI 활용 우수 모델</span>
+      <span class="sub-desc">베스트 프랙티스 케이스 라이브러리. 다른 학과·부서가 벤치마킹할 수 있도록 공개합니다.</span>
+    </div>
+
+    <div class="case-grid">
+      <div class="case">
+        <div class="case-dept">PHYSICAL THERAPY</div>
+        <h5 class="serif">물리치료학과 RUSI 교육 AI 보조</h5>
+        <p>초음파 영상 판독 실습에 AI 보조를 도입하여, 학생들의 자가 학습 시간이 2배 늘었고 임상실습 적응도가 크게 향상되었습니다.</p>
+        <div class="impact">
+          <div class="impact-item"><div class="lbl">국시 합격률</div><div class="val">+8%p</div></div>
+          <div class="impact-item"><div class="lbl">학생 만족도</div><div class="val">4.8/5</div></div>
+        </div>
+      </div>
+      <div class="case">
+        <div class="case-dept">NURSING</div>
+        <h5 class="serif">간호학과 임상 시뮬레이션 자동 생성</h5>
+        <p>실제 환자 사례 기반 시뮬레이션 시나리오를 AI로 자동 생성하여, 교수의 시나리오 준비 시간을 90% 절감했습니다.</p>
+        <div class="impact">
+          <div class="impact-item"><div class="lbl">시간 절감</div><div class="val">90%</div></div>
+          <div class="impact-item"><div class="lbl">시나리오 수</div><div class="val">3.5배</div></div>
+        </div>
+      </div>
+      <div class="case">
+        <div class="case-dept">EMERGENCY MEDICAL</div>
+        <h5 class="serif">응급구조 ACLS 알고리즘 챗봇</h5>
+        <p>심정지 대응 알고리즘 학습에 단계별 챗봇 가이드를 도입하여, 학생들의 시뮬레이션 평가 점수가 평균 15점 향상되었습니다.</p>
+        <div class="impact">
+          <div class="impact-item"><div class="lbl">평가 점수</div><div class="val">+15pt</div></div>
+          <div class="impact-item"><div class="lbl">반복 학습</div><div class="val">2.3배</div></div>
+        </div>
+      </div>
+      <div class="case">
+        <div class="case-dept">ADMISSIONS OFFICE</div>
+        <h5 class="serif">입학처 - 입시 FAQ 챗봇 도입</h5>
+        <p>야간·주말에도 입시 문의에 즉시 응답하는 챗봇 도입으로, 입학처 직원의 단순 반복 응대 업무가 크게 감소했습니다.</p>
+        <div class="impact">
+          <div class="impact-item"><div class="lbl">응대 자동화</div><div class="val">73%</div></div>
+          <div class="impact-item"><div class="lbl">월 응답 건</div><div class="val">2,400+</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-4. AI 윤리 -->
+    <div class="sub-head">
+      <span class="sub-tag">4-4 · AI 윤리</span>
+      <span class="sub-title">우리 대학 AI 윤리 선언문 · 개인정보 보안 지침</span>
+      <span class="sub-desc">인간 중심성, 투명성, 책임성을 핵심 가치로 삼습니다.</span>
+    </div>
+
+    <div class="ethics-block">
+      <div class="ethics-grid">
+        <div>
+          <div class="lbl">DECLARATION</div>
+          <h4 class="serif">우리 대학 AI 윤리는<br><em>인간 중심</em>입니다</h4>
+          <p style="font-size:13.5px;color:rgba(255,255,255,0.7);line-height:1.85;">광주보건대학교는 AI 도입 과정에서 학생의 학습권, 교수의 교권, 그리고 환자가 될 미래 보건의료인의 책임감을 최우선으로 보호합니다.</p>
+        </div>
+        <div>
+          <ul class="ethics-principles">
+            <li>
+              <span class="num">01</span>
+              <span class="text"><strong>인간 중심성.</strong> AI는 학생과 교수의 학습·교육을 보조하는 도구이며, 결코 대체하지 않습니다.</span>
+            </li>
+            <li>
+              <span class="num">02</span>
+              <span class="text"><strong>투명성.</strong> 모든 AI 응답에는 출처가 명시되며, 의사결정 과정은 추적 가능해야 합니다.</span>
+            </li>
+            <li>
+              <span class="num">03</span>
+              <span class="text"><strong>책임성.</strong> AI 활용으로 인한 결과는 사용자가 책임지며, 본부는 도구의 안전성을 책임집니다.</span>
+            </li>
+            <li>
+              <span class="num">04</span>
+              <span class="text"><strong>형평성.</strong> 모든 학생과 교직원이 차별 없이 AI 도구에 접근할 수 있도록 보장합니다.</span>
+            </li>
+            <li>
+              <span class="num">05</span>
+              <span class="text"><strong>개인정보 보호.</strong> 학생 정보는 학교 자체 서버에 보관되며, 외부 학습에 사용되지 않습니다.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#top" class="logo">
+        <div class="logo-mark" style="background: rgba(255,255,255,0.1);">光</div>
+        <div class="logo-text">
+          <span class="ko">AI대학혁신본부</span>
+          <span class="sub">GHU AI INNOVATION HUB</span>
+        </div>
+      </a>
+      <p>광주광역시 광산구 광주보건대길 73<br>광주보건대학교 AI대학혁신본부<br>Tel. 062-958-XXXX · Fax. 062-958-XXXX</p>
+    </div>
+    <div class="footer-col">
+      <h4>본부 소개</h4>
+      <ul>
+        <li><a href="#about">인사말</a></li>
+        <li><a href="#about">비전</a></li>
+        <li><a href="#about">조직 체계</a></li>
+        <li><a href="#about">오시는 길</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>AI 업무혁신</h4>
+      <ul>
+        <li><a href="#business">에이전트 카탈로그</a></li>
+        <li><a href="#business">자동화 툴킷</a></li>
+        <li><a href="#business">혁신 제안</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>AI 대학생활 / 융합교육</h4>
+      <ul>
+        <li><a href="#campus">학사행정 챗봇</a></li>
+        <li><a href="#xai">XAI 자율전공학습</a></li>
+        <li><a href="#campus">시설 예약</a></li>
+        <li><a href="#education">융합교육혁신원</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Gwangju Health University AI Innovation Hub. All rights reserved.</span>
+    <span>개인정보처리방침 · 이메일무단수집거부</span>
+  </div>
+</footer>
+
+<script>
+function fmt(n) { return n.toLocaleString('ko-KR'); }
+
+function calc() {
+  const students = +document.getElementById('students').value;
+  const queries = +document.getElementById('queries').value;
+  const days = +document.getElementById('days').value;
+  const sonnetPct = +document.getElementById('sonnet').value;
+  const cache = document.getElementById('cache').checked;
+  const batch = document.getElementById('batch').checked;
+
+  const totalQ = students * queries * days;
+  const sonnetQ = Math.round(totalQ * sonnetPct / 100);
+  const haikuQ = totalQ - sonnetQ;
+
+  const M = 1_000_000;
+  let sonnetCostUsd, haikuCostUsd;
+
+  if (cache) {
+    sonnetCostUsd = sonnetQ * ((8000 * 0.3 / M) + (1500 * 3 / M) + (600 * 15 / M));
+    haikuCostUsd = haikuQ * ((5000 * 0.1 / M) + (1000 * 1 / M) + (400 * 5 / M));
+  } else {
+    sonnetCostUsd = sonnetQ * ((9500 * 3 / M) + (600 * 15 / M));
+    haikuCostUsd = haikuQ * ((6000 * 1 / M) + (400 * 5 / M));
+  }
+
+  if (batch) {
+    sonnetCostUsd *= 0.5;
+    haikuCostUsd *= 0.5;
+  }
+
+  const totalUsd = sonnetCostUsd + haikuCostUsd;
+  const totalKrw = totalUsd * 1400;
+  const baselineUsd = totalQ * ((9500 * 3 / M) + (600 * 15 / M));
+  const baselineKrw = baselineUsd * 1400;
+  const savedKrw = baselineKrw - totalKrw;
+  const savedPct = Math.round((savedKrw / baselineKrw) * 100);
+
+  document.getElementById('v-students').textContent = students.toLocaleString() + '명';
+  document.getElementById('v-queries').textContent = queries + '회';
+  document.getElementById('v-days').textContent = days + '일';
+  document.getElementById('v-sonnet').textContent = sonnetPct + '%';
+
+  document.getElementById('cost-month').textContent = fmt(Math.round(totalKrw / 10000) * 10000);
+  document.getElementById('cost-per-student').textContent = '₩' + fmt(Math.round(totalKrw / students / 100) * 100);
+  document.getElementById('cost-per-query').textContent = '₩' + fmt(Math.round(totalKrw / totalQ));
+  document.getElementById('savings-pct').textContent = '월 ' + fmt(Math.round(savedKrw / 10000)) + '만원 (' + savedPct + '%)';
+}
+
+['students','queries','days','sonnet','cache','batch'].forEach(id => {
+  document.getElementById(id).addEventListener('input', calc);
+});
+calc();
+</script>
+
+</body>
+</html>
